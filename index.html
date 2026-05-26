@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汉风石韵——四川汉画像石H5设计</title>
+    <!-- 引入 Tailwind CSS 以实现快速、高级的响应式排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入中文字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        // 安全配置 Tailwind：等待外部脚本加载完毕后再应用配置，防止 ReferenceError
+        const initTailwind = () => {
+            if (typeof tailwind !== 'undefined') {
+                tailwind.config = {
+                    theme: {
+                        extend: {
+                            fontFamily: {
+                                serif: ['"Noto Serif SC"', 'serif'],
+                                sans: ['"Inter"', 'sans-serif'],
+                            },
+                            colors: {
+                                paper: '#F5EFC6',
+                                dark: '#1E1B18',
+                                primary: '#8B1E1E',
+                                ochre: '#C06430',
+                                brown: '#8B5E34',
+                                green: '#2EA43B',
+                                textMain: '#2C2825',
+                                textMuted: '#6B635E'
+                            },
+                            transitionTimingFunction: {
+                                'spring': 'cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                            }
+                        }
+                    }
+                };
+            } else {
+                // 如果还未加载完，延迟 50 毫秒后重试
+                setTimeout(initTailwind, 50);
+            }
+        };
+        initTailwind();
+    </script>
+    <style>
+        /* 隐藏滚动条但保持可滚动 */
+        ::-webkit-scrollbar { width: 0px; backgrond: transparent; }
+        body { background-color: #111; color: #2C2825; font-family: 'Noto Serif SC', serif; display: flex; justify-content: center; }
+        
+        /* === 全局展板背景配置区 === */
+        .portfolio-board {
+            width: 100%;
+            max-width: 1440px;
+            background-color: #eae7de;
+            background-image: url('data:image/svg+xml;utf8,<svg opacity="0.04" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)"/></svg>');
+            background-size: cover;
+            background-repeat: repeat;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        /* === 丰富的滚动动画类 === */
+        /* 向上淡入 */
+        .fade-up { opacity: 0; transform: translateY(60px); transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        /* 向左/右滑入 */
+        .fade-left { opacity: 0; transform: translateX(-60px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .fade-right { opacity: 0; transform: translateX(60px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        /* 缩放淡入 */
+        .zoom-in { opacity: 0; transform: scale(0.9); transition: opacity 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        
+        /* 动画触发后的最终状态 */
+        .anim-visible { opacity: 1; transform: translate(0) scale(1); }
+
+        /* 呼吸悬浮动效 (用于装饰元素) */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 4s ease-in-out infinite; }
+
+        /* 装饰线 */
+        .deco-line { width: 1px; height: 80px; background-color: #8B1E1E; margin: 0 auto; transform-origin: top; }
+        .deco-dot { width: 6px; height: 6px; border-radius: 50%; background-color: #8B1E1E; margin: 0 auto; }
+        
+        /* 自定义输入框滚动条隐藏 */
+        textarea::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-board">
+        
+        <!-- 1. Hero 头部模块 -->
+        <section class="relative w-full h-[1000px] flex flex-col items-center justify-center text-center bg-paper/90 overflow-hidden">
+            <!-- 背景装饰图案，带缓慢旋转缩放 -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none flex items-center justify-center transition-transform duration-[10000ms] hover:scale-110">
+                <img src="fengmian.png" class="w-full h-full object-cover blur-sm" alt="背景底纹">
+            </div>
+            
+            <div class="relative z-10 px-8">
+                <p class="fade-up font-sans text-primary tracking-[0.4em] text-xl md:text-2xl font-semibold mb-8">SICHUAN HAN PICTORIAL BRICK DESIGN</p>
+                <h1 class="fade-up text-8xl md:text-[10rem] font-black text-textMain mb-6 tracking-widest delay-100">汉风石韵</h1>
+                <h2 class="fade-up text-3xl md:text-5xl text-textMuted tracking-[0.2em] mb-16 delay-200">The Charm of Han Stone</h2>
+                
+                <div class="fade-up delay-300 flex items-center justify-center gap-6 text-lg md:text-xl font-sans tracking-widest text-textMuted mt-16 border-t border-gray-300 pt-10 w-max mx-auto px-16">
+                    <div class="hover:text-primary transition-colors cursor-default">H5 DESIGN</div>
+                    <div class="w-1.5 h-1.5 bg-primary rounded-full floating"></div>
+                    <div class="hover:text-primary transition-colors cursor-default">ILLUSTRATION</div>
+                    <div class="w-1.5 h-1.5 bg-primary rounded-full floating" style="animation-delay: 1s;"></div>
+                    <div class="hover:text-primary transition-colors cursor-default">CULTURAL HERITAGE</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 项目简介 Overview -->
+        <section class="py-32 px-12 md:px-32 bg-[#F8F6F0]/90 overflow-hidden">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-20">
+                <!-- 从左侧滑入 -->
+                <div class="md:w-1/3 fade-left">
+                    <h3 class="text-5xl font-bold text-textMain mb-6 relative inline-block group">
+                        项目介绍
+                        <span class="absolute -bottom-3 left-0 w-1/2 h-1.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </h3>
+                    <div class="font-sans text-lg text-textMuted tracking-wider mb-2 mt-4 uppercase">Project Overview</div>
+                </div>
+                <!-- 从右侧滑入 -->
+                <div class="md:w-2/3 text-xl md:text-2xl leading-[2.2] text-textMuted text-justify fade-right delay-100">
+                    <p class="mb-8 hover:text-textMain transition-colors duration-300">
+                        四川是汉画像石艺术最重要的分布区域之一这里的汉画像石镌刻着汉代蜀地的生活百态从人间烟火到神仙世界、从车马出行到宴饮百戏，题材丰富，风格鲜明以古朴雄浑的刻痕，留下两千年前蜀地文明的生动印记。
+                    </p>
+                    <p class="hover:text-textMain transition-colors duration-300">
+                    提起汉代艺术，很多人会先想到古画、陶俑、铜器。可如果想真正看见两千年前四川人的日常、信仰与想象，汉画像石是一个很好的入口。
+                    四川地区的汉代画像石多见于墓葬、石棺、崖墓等石质构筑上，以线刻、浅浮雕等方式呈现图像，不只是装饰，更像是汉代人留给后世的一部“石头叙事史”。
+                    <p class="mb-8 hover:text-textMain transition-colors duration-300">
+                    <p class="hover:text-textMain transition-colors duration-300"></p>
+                        汉画像石，简单说，就是在石材表面雕刻人物、车马、楼阙、神兽、故事和生活场景的艺术形式。它的特别之处在于：不像文献那样抽象，也不像传世绘画那样稀少，它把当时的社会生活、审美趣味和精神世界，直接刻进了墓室与石棺之中。
+                        而四川出土的汉画像石，相较于山东、河南、陕西等地区出土的汉画像石，它在图像配置、题材选择和符号表达等方面呈现出更为鲜明的地域特征，其在题材和形式上更重视地方社会生活的再现，其内容与蜀地整体发展的区域格局密切相关：劳作、宴饮、出行、百乐、神仙、祥瑞，都被工匠以流畅而概括的线条刻在石面上，既有现实生活的温度，也有浪漫奇诡的想象。
+                         <p class="mb-8 hover:text-textMain transition-colors duration-300">
+                    <p class="hover:text-textMain transition-colors duration-300"></p>
+                    本次项目旨在借助H5交互方式来科普四川汉画像石，以轻量便捷的方式来降低传统文化理解门槛，推动传统文化与数字化表达相结合，以此来体现出“文化+数字化”的设计导向。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 设计规范 Design System -->
+        <section class="py-32 bg-white/90 border-y border-gray-200">
+            <div class="max-w-6xl mx-auto px-12">
+                <div class="text-center mb-24 fade-up">
+                    <div class="deco-dot mb-4 floating"></div>
+                    <div class="deco-line mb-8 h-24"></div>
+                    <h3 class="text-5xl font-bold text-textMain">设计流程</h3>
+                    <p class="font-sans text-lg tracking-[0.3em] text-textMuted mt-6 uppercase">Design System</p>
+                </div>
+
+                <!-- 图标规范示意 -->
+                <div class="fade-up text-center mt-40">
+                    <h4 class="text-3xl font-bold mb-12 text-textMuted tracking-widest">设计框架 / Design framework</h4>
+                    <img src="kuangjia_画板 1.png" alt="图标规范" class="mx-auto rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
+  <div class="fade-up text-center mt-40">
+
+                <!-- 色彩规范 -->
+                <div class="mb-24">
+                    <h4 class="fade-up text-3xl font-bold mb-16 text-center text-textMuted tracking-widest">色彩规范 / Color Specification</h4>
+                    <div class="flex flex-wrap justify-center gap-10">
+                        <!-- 色卡带缩放弹跳入场效果 -->
+                        <div class="zoom-in w-40 h-48 bg-[#8B1E1E] rounded-t-full shadow-lg flex flex-col justify-end p-5 text-white text-center transform hover:-translate-y-4 hover:shadow-2xl transition-all duration-300 ease-spring">
+                            <span class="font-sans text-sm opacity-80">#9F2A11</span><span class="mt-2 font-bold text-2xl">朱砂</span>
+                        </div>
+                        <div class="zoom-in delay-100 w-40 h-48 bg-[#C06430] rounded-t-full shadow-lg flex flex-col justify-end p-5 text-white text-center transform hover:-translate-y-4 hover:shadow-2xl transition-all duration-300 ease-spring">
+                            <span class="font-sans text-sm opacity-80">#A05A21</span><span class="mt-2 font-bold text-2xl">茶色</span>
+                        </div>
+                        <div class="zoom-in delay-200 w-40 h-48 bg-[#8B5E34] rounded-t-full shadow-lg flex flex-col justify-end p-5 text-white text-center transform hover:-translate-y-4 hover:shadow-2xl transition-all duration-300 ease-spring">
+                            <span class="font-sans text-sm opacity-80">#DAA670</span><span class="mt-2 font-bold text-2xl">藤黄</span>
+                        </div>
+                        <div class="zoom-in delay-300 w-40 h-48 bg-[#F7F4F1] rounded-t-full shadow-lg flex flex-col justify-end p-5 text-white text-center transform hover:-translate-y-4 hover:shadow-2xl transition-all duration-300 ease-spring">
+                            <span class="font-sans text-sm opacity-80">#2EA43B</span><span class="mt-2 font-bold text-2xl">银粉</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图标规范示意 -->
+                <div class="fade-up text-center mt-40">
+                    <h4 class="text-3xl font-bold mb-12 text-textMuted tracking-widest">图标规范 / Icon Specification</h4>
+                    <img src="tubiao_画板 1.png" alt="图标规范" class="mx-auto rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
+                <!-- 图标规范示意 -->
+                <div class="fade-up text-center mt-40">
+                    <h4 class="text-3xl font-bold mb-12 text-textMuted tracking-widest">低保真图 / Low-fidelity image</h4>
+                    <img src="dibaozhen_画板 1.png" alt="图标规范" class="mx-auto rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
+                <!-- 图标规范示意 -->
+                <div class="fade-up text-center mt-40">
+                    <h4 class="text-3xl font-bold mb-12 text-textMuted tracking-widest">高保真图 / High-fidelity image</h4>
+                    <img src="gaobaozhen_画板 1.png" alt="图标规范" class="mx-auto rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
+                </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- 4. 匠心工艺插画展示 (带输入框) -->
+        <section class="py-40 bg-paper/90 relative">
+            <div class="max-w-7xl mx-auto px-12">
+                <div class="text-center mb-20 fade-up">
+                    <h3 class="text-6xl font-bold text-textMain mb-6">古法匠心 · 制作工艺</h3>
+                    <p class="font-sans text-xl tracking-widest text-textMuted uppercase">Traditional Craftsmanship Illustrations</p>
+                </div>
+
+                <!-- === 交互输入区：具有宣纸质感 === -->
+                <div class="fade-up delay-100 mb-16 w-full max-w-4xl mx-auto relative group px-10">
+                    <div class="absolute left-0 top-0 text-[#C06430] opacity-50 font-serif text-5xl group-hover:opacity-100 transition-opacity">“</div>
+                    <!-- 文本域 -->
+                    <textarea 
+                        class="w-full bg-transparent border-b-2 border-[#D9C5A3] border-dashed text-textMain text-center text-3xl p-6 focus:outline-none focus:border-primary focus:border-solid resize-none placeholder:text-textMuted/40 transition-all duration-300 leading-relaxed" 
+                        rows="8" 
+                        placeholder="这里将四川汉画像石的雕刻流程以一种信息可视化设计来进行展示，通过将其转化为生动的插画视觉与交互体验，用户可以直观感受到整体的制作流程。
+关于四川汉画像石制作流程细致来讲可分为八个部分：
+第一步——开采石料。
+从附近的山上进行开采并依据墓葬建筑的结构来选择石料。
+第二步——运输石材。
+将开采的石块运输到工匠那里进行选取。
+第三步——石料提纯。
+对选取好的石料进行提纯，使质地更加细腻。
+第四步——初步加工。
+工匠们会依据设计的要求来对选好的石料进行再次加工。
+第五步——绘制底稿。
+根据画师绘制的画稿，使用工具刻出画像，使得物像成型，轮廓清晰，而且有凹凸的立体感，表现出物像的质感。
+第六步——画像倒模。
+对已经雕刻好的画像石进行倒模，便于后续画像石使用。
+第七步——烧制成型。
+将已经倒模好的画像石进行烧制，使其凝固成型。
+第八步——画像组装上色。画师将雕刻好的石材按照设计拼装组合，并对图像进行施彩着色，使之具有与帛画和墓室壁画同样的视觉色彩效果。"></textarea>
+                    <div class="absolute right-0 bottom-6 text-[#C06430] opacity-50 font-serif text-5xl group-hover:opacity-100 transition-opacity">”</div>
+                </div>
+
+                <!-- 单张合并大图展示区 -->
+                <div class="fade-up delay-200 group w-full flex justify-center mt-10">
+                    <div class="overflow-hidden border-2 border-[#D9C5A3] shadow-xl p-6 bg-[#FAF8F2] w-full max-w-4xl transform hover:shadow-2xl transition-all duration-500">
+                        <!-- 替换图片 -->
+                        <img src="zhizuoliucheng.png" alt="竖版制作工艺全流程" class="w-full h-auto object-contain">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 神仙世界与流程框架图 Prototype -->
+        <section class="py-32 bg-[#EBE5D9]/90">
+            <div class="max-w-6xl mx-auto px-12 fade-up text-center mb-20">
+                <h3 class="text-5xl font-bold text-textMain mb-6 tracking-widest">神仙世界插图</h3>
+                <p class="font-sans text-lg tracking-[0.3em] text-textMuted uppercase">Illustration of the Immortal World</p>
+            </div>
+            
+            <div class="max-w-6xl mx-auto px-12 fade-up delay-100 mb-32 group">
+                <img src="30x60.jpg" alt="流程框架图" class="mx-auto shadow-lg group-hover:shadow-2xl rounded-2xl w-full object-cover transition-shadow duration-500">
+            </div>
+
+        </section>
+
+        <!-- 6. 核心UI视觉呈现 (深色沉浸模块) -->
+        <section class="py-40 bg-dark text-paper relative">
+            <div class="w-full max-w-[1920px] mx-auto px-12">
+                <div class="text-center mb-32 fade-up">
+                    <h3 class="text-6xl font-bold text-[#DDA76F] mb-6">H5设计展示视频</h3>
+                    <p class="font-sans text-xl tracking-widest text-gray-400 uppercase">H5 Design Showcase Video</p>
+                    <div class="w-24 h-1.5 bg-[#8B1E1E] mx-auto mt-10"></div>
+                </div>
+
+                <div class="fade-up delay-200 relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-gray-800 hover:shadow-[0_0_80px_rgba(221,167,111,0.2)] transition-shadow duration-700 bg-black">
+                    <!-- 视频容器：完美支持 1920x1080 (16:9) 视频 -->
+                    <!-- 请将下方 source 标签中的 src 属性替换为您本地的视频路径，例如 "./assets/ui-demo.mp4" -->
+                    <video class="w-full h-full object-cover" controls autoplay loop muted playsinline>
+                        <source src="H5xuanchuan.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 扫码体验区 (双二维码) -->
+        <section class="py-40 bg-[#F8F6F0]/90 relative border-b border-gray-200 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-12 text-center">
+                <div class="fade-up">
+                    <div class="deco-dot mb-6 floating w-2 h-2"></div>
+                    <div class="deco-line mb-10 h-24"></div>
+                    <h3 class="text-5xl font-bold text-textMain mb-8">扫码体验</h3>
+                    <p class="text-xl md:text-2xl text-textMuted mb-20 leading-relaxed">扫描下方二维码，关注推文公众号或直接进入探寻四川汉画像石H5设计<br>开启跨越千年的汉画之旅。</p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center gap-16 md:gap-32">
+                    <!-- 左侧：公众号二维码 -->
+                    <div class="fade-left delay-100 inline-block bg-white p-10 rounded-[2rem] shadow-[0_20px_60px_rgba(0,0,0,0.06)] border border-[#EBE5D9] transform hover:-translate-y-4 hover:shadow-2xl transition-all duration-300 w-full md:w-auto">
+                        <img src="xiumi.png" alt="公众号二维码" class="w-64 h-64 md:w-80 md:h-80 object-cover mx-auto rounded-2xl mb-8 hover:scale-105 transition-transform duration-300">
+                        <div class="flex items-center justify-center gap-4">
+                            <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                            <p class="font-sans font-semibold text-textMain tracking-[0.2em] text-lg uppercase">Official Account</p>
+                            <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                        </div>
+                        <p class="text-textMuted text-lg mt-4 tracking-widest">关注公众号</p>
+                    </div>
+
+                    <!-- 右侧：H5体验二维码 -->
+                    <div class="fade-right delay-200 inline-block bg-white p-10 rounded-[2rem] shadow-[0_20px_60px_rgba(0,0,0,0.06)] border border-[#EBE5D9] transform hover:-translate-y-4 hover:shadow-2xl transition-all duration-300 w-full md:w-auto">
+                        <img src="erweima.jpg" alt="H5体验二维码" class="w-64 h-64 md:w-80 md:h-80 object-cover mx-auto rounded-2xl mb-8 hover:scale-105 transition-transform duration-300">
+                        <div class="flex items-center justify-center gap-4">
+                            <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                            <p class="font-sans font-semibold text-textMain tracking-[0.2em] text-lg uppercase">H5 Experience</p>
+                            <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                        </div>
+                        <p class="text-textMuted text-lg mt-4 tracking-widest">进入H5体验</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Footer 致谢模块 -->
+        <section class="py-48 bg-paper/90 text-center relative overflow-hidden">
+            <div class="absolute bottom-0 w-full opacity-20 pointer-events-none">
+                <img src="beijing.jpg" class="w-full object-cover">
+            </div>
+
+            <div class="relative z-10 fade-up">
+                <div class="w-24 h-24 bg-primary text-white flex items-center justify-center rounded-full mx-auto mb-10 shadow-xl hover:rotate-12 transition-transform duration-300">
+                    <span class="font-serif text-4xl font-bold transform -rotate-12">汉</span>
+                </div>
+                <h2 class="text-7xl md:text-8xl font-black text-textMain mb-8 tracking-widest">感谢观看</h2>
+                <p class="font-sans tracking-[0.6em] text-lg md:text-xl text-textMuted uppercase">Thanks for watching</p>
+                <div class="mt-20 text-lg text-textMuted">
+                    <p>© 2026 汉风石韵H5设计. All Rights Reserved.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 动效触发脚本 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 设置观察器配置
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // 当元素出现15%时触发动画
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // 添加触发动画的类名
+                        entry.target.classList.add('anim-visible');
+                        // 触发后可以取消观察，确保动画只播放一次
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // 获取所有带有动画初始类的元素
+            const animatedElements = document.querySelectorAll('.fade-up, .fade-left, .fade-right, .zoom-in');
+            
+            animatedElements.forEach((el) => {
+                observer.observe(el);
+            });
+            
+            // 自动调整输入框高度，随内容变长
+            const textarea = document.querySelector('textarea');
+            if (textarea) {
+                textarea.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = (this.scrollHeight) + 'px';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
